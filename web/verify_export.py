@@ -13,7 +13,7 @@ import sys
 import hmac
 import hashlib
 
-SECRET = os.environ.get("EXPORT_HMAC_SECRET", "export-hmac-secret-2024")
+SECRET = os.environ["EXPORT_HMAC_SECRET"]
 
 
 def verify(path: str, secret: str) -> bool:

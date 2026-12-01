@@ -29,12 +29,12 @@ from argon2.exceptions import VerifyMismatchError, InvalidHash
 DB_HOST = os.environ.get("DB_HOST", "db")
 DB_NAME = os.environ.get("DB_NAME", "notesapp")
 DB_USER = os.environ.get("DB_USER", "notesapp")
-DB_PASSWORD = os.environ.get("POSTGRES_PASSWORD", "notesapp_pg_pw_2024")
-JWT_SECRET = os.environ.get("JWT_SECRET", "s3cr3t")
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-session-key")
+DB_PASSWORD = os.environ["POSTGRES_PASSWORD"]
+JWT_SECRET = os.environ["JWT_SECRET"]
+SECRET_KEY = os.environ["SECRET_KEY"]
 # HMAC key used to sign grade exports. Only the server holds it, so anyone can
 # detect a tampered export but cannot forge a valid signature.
-EXPORT_HMAC_SECRET = os.environ.get("EXPORT_HMAC_SECRET", "export-hmac-secret-2024")
+EXPORT_HMAC_SECRET = os.environ["EXPORT_HMAC_SECRET"]
 
 app = Flask(__name__)
 app.secret_key = SECRET_KEY
