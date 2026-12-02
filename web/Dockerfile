@@ -11,15 +11,15 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . /app
 
-RUN groupadd --gid 10001 notesapp \
-    && useradd --uid 10001 --gid notesapp --home-dir /app --shell /bin/false notesapp \
-    && mkdir -p /var/log/notesapp /app/backups \
-    && printf '%s\n' '-- nightly dump of users table' \
-        'admin:admin123:admin' 'prof.turing:teach123:teacher' > /app/backups/users_backup.sql \
+# The app gets its own user and one folder it may write to: its log.
+RUN useradd --system --no-create-home notesapp \
+    && mkdir -p /var/log/notesapp \
     && touch /var/log/notesapp/app.log \
-    && chown -R notesapp:notesapp /app /var/log/notesapp \
-    && chmod 0750 /var/log/notesapp /app/backups \
-    && chmod 0640 /var/log/notesapp/app.log /app/backups/users_backup.sql
+    && chown -R notesapp:notesapp /var/log/notesapp \
+    && chmod 0750 /var/log/notesapp \
+    && chmod 0640 /var/log/notesapp/app.log
+
+# Everything after this line runs as notesapp, not root.
 
 USER notesapp
 
